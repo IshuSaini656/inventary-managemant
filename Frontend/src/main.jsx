@@ -4,7 +4,7 @@ import './index.css'
 import App from './App.jsx'
 import {BrowserRouter} from "react-router-dom"
 import Modal from "react-modal";
-import { ProductProvider } from '../Components/global/Refresh.jsx';
+import { ProductProvider } from '../Components/global/Custom_hook.jsx';
 
 Modal.setAppElement("#root");
 

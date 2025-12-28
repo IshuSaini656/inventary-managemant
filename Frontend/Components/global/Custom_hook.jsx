@@ -9,7 +9,7 @@ export const ProductProvider = ({ children }) => {
      title: "",
      message: "",
    });
-   const [username , setUsername] = useState("")
+   const [username , setUsername] = useState("unknown")
 
   return (
     <ProductContext.Provider value={{ refresh, setRefresh , modal ,setModal , username ,setUsername}}>

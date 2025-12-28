@@ -2,7 +2,7 @@ import axios from "axios";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import { useProduct } from "../global/Refresh";
+import { useProduct } from "../global/Custom_hook";
 
 
 
@@ -14,7 +14,7 @@ export default function Signup() {
     password: "",
   });
 
-    const {setUsername} = useProduct()
+    const {setUsername} = useProduct("")
   
 
   const isValid =
@@ -33,10 +33,10 @@ export default function Signup() {
         form
       );
 
-      console.log(res.data.message);
+      // console.log(res.data.message);
 
       if (res.data.success) {
-        toast.success("Account created succefully")
+        toast.success("Account created successfully")
         setUsername(res.data.value);  
         setTimeout(()=>{navigate("/dashboard");},1500)
 
@@ -44,7 +44,7 @@ export default function Signup() {
       return res.data.success;
     } catch (error) {
       toast.error(`Signup Filed! ${error.response.data.message}`)
-      console.log(error.response?.data || error.message);
+      // console.log(error.response?.data || error.message);
     }
   };
 

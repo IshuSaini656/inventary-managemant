@@ -6,7 +6,7 @@ const getAllproducts = async(req ,res) =>{
         res.status(200).json({message: "fetched sucessfully" , value: allProducts})
     }catch(error){
         res.status(500).json({message : "Internal server error" , error : error.message})
-        console.error("unable to fetch data" , error.message)
+        // console.error("unable to fetch data" , error.message)
     }
 }
 
@@ -19,7 +19,7 @@ const addProduct = async(req,res)=>{
         res.status(201).json({message : "product added sucessfully" , value : addedProduct})
     }catch(error){
         res.status(500).json({message : "Internal server error" , error : error.message})
-        console.error("unable to add product" , error.message)
+        // console.error("unable to add product" , error.message)
     }
 }
 
@@ -31,7 +31,7 @@ const deleteProduct = async(req,res)=>{
         res.status(201).json({message : "product deleted sucessfully"})
     }catch(error){
         res.status(500).json({message : "Internal server error" , error : error.message})
-        console.error("unable to Delete product" , error.message)
+        // console.error("unable to Delete product" , error.message)
     }
 }
 
@@ -45,7 +45,7 @@ const updateProduct = async(req,res)=>{
     }
     catch(error){
         res.status(500).json({message : "Internal server error" , error:error.message})
-        console.error("unable to Update product" , error.message)
+        // console.error("unable to Update product" , error.message)
     }
 }
 

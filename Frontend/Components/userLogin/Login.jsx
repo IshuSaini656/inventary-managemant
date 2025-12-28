@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast  from "react-hot-toast"
-import { useProduct } from "../global/Refresh";
+import { useProduct } from "../global/Custom_hook";
 
 
 export default function Login() {
@@ -24,7 +24,7 @@ export default function Login() {
         form
       );
 
-      console.log(res.data.message);
+      // console.log(res.data.message);
       
       if (res.data.success) {
         toast.success("Login successfully")
@@ -34,7 +34,7 @@ export default function Login() {
       }
       
     } catch (error) {
-      console.log(error.response.data);
+      // console.log(error.response.data);
       toast.error(`Login Failed! ${error.response.data.message}`)
     }
   };

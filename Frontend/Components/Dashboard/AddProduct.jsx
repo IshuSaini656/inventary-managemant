@@ -1,7 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios"
-import { useProduct } from "../global/Refresh";
-
+import { useProduct } from "../global/Custom_hook";
 
 const AddProduct = ({ isedit, closeModal }) => {
   const {refresh ,setRefresh ,setModal} = useProduct()
@@ -9,10 +8,11 @@ const AddProduct = ({ isedit, closeModal }) => {
   // onClose prop pass karenge
 
   const [product, setProduct] = useState({
-    category: isedit.data.category,
-    price: isedit.data.price,
-    quantity: isedit.data.quantity,
+    category: isedit?.data?.category || "",
+    price: isedit?.data?.price || "",
+    quantity: isedit?.data?.quantity || "",
   });
+
 
   const handleChange = (e) => {
     setProduct({ ...product, [e.target.name]: e.target.value });
@@ -26,7 +26,7 @@ const AddProduct = ({ isedit, closeModal }) => {
         "http://localhost:5000/api/product/products",
         product
       );
-      console.log(res.data.message);
+      // console.log(res.data.message);
       closeModal()
        setModal({
          open: true,
@@ -48,7 +48,7 @@ const AddProduct = ({ isedit, closeModal }) => {
         `http://localhost:5000/api/product/products/${isedit.data._id}`,
         product
       );
-      console.log(res.data.message);
+      // console.log(res.data.message);
       closeModal()
       setModal({
         open: true,
@@ -89,6 +89,7 @@ const AddProduct = ({ isedit, closeModal }) => {
             <option value="shirt">Shirt</option>
             <option value="shoes">Shoes</option>
             <option value="pant">Pant</option>
+            <option value="jackets">Jackets</option>
           </select>
         </div>
 
